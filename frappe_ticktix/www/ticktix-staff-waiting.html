@@ -1,0 +1,28 @@
+{% extends "templates/web.html" %}
+
+{% block title %}{{ title }}{% endblock %}
+
+{% block page_content %}
+<div class="container" style="max-width: 640px; margin: 64px auto;">
+	<h2>{{ title }}</h2>
+	<p id="ticktix-waiting" style="margin-top: 16px;">{{ message }}</p>
+</div>
+<script>
+	(function poll() {
+		fetch("/api/method/frappe_ticktix.plugins.lifecycle.approval.poll_access_request", {
+			headers: { "X-Frappe-CSRF-Token": window.csrf_token || "" },
+		})
+			.then((r) => r.json())
+			.then((r) => {
+				const m = r.message || {};
+				if (m.status === "Approved") return (window.location.href = m.redirect || "/app");
+				if (m.status === "Refused" || m.status === "Expired") {
+					document.getElementById("ticktix-waiting").textContent = m.message || "";
+					return;
+				}
+				setTimeout(poll, 10000);
+			})
+			.catch(() => setTimeout(poll, 10000));
+	})();
+</script>
+{% endblock %}

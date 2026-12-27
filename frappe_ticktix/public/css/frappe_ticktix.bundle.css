@@ -1,0 +1,156 @@
+
+/* ------------------------------------------------------------------------
+   Plan and Usage (BR-9)
+   The client's own view of what they have and what they have used. Styled
+   with the desk's own variables, so it follows the theme and dark mode
+   rather than fighting them.
+   ------------------------------------------------------------------------ */
+
+.ticktix-plan-usage .ticktix-section {
+	margin-bottom: var(--margin-xl, 24px);
+}
+
+.ticktix-plan-usage .ticktix-hint {
+	margin-top: calc(-1 * var(--margin-xs, 4px));
+	font-size: var(--text-sm, 12px);
+}
+
+.ticktix-plan-usage .ticktix-meters {
+	display: grid;
+	grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+	gap: var(--margin-md, 15px);
+}
+
+.ticktix-plan-usage .ticktix-meter {
+	border: 1px solid var(--border-color);
+	border-radius: var(--border-radius-md, 8px);
+	padding: var(--padding-md, 15px);
+	background: var(--card-bg, var(--fg-color));
+}
+
+.ticktix-plan-usage .ticktix-meter-head {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: var(--margin-sm, 8px);
+	margin-bottom: var(--margin-sm, 8px);
+}
+
+.ticktix-plan-usage .ticktix-meter-figure {
+	display: flex;
+	align-items: baseline;
+	gap: var(--margin-xs, 4px);
+	margin-bottom: var(--margin-xs, 4px);
+}
+
+.ticktix-plan-usage .ticktix-meter-used {
+	font-size: var(--text-2xl, 20px);
+	font-weight: 600;
+}
+
+.ticktix-plan-usage .ticktix-bar {
+	height: 6px;
+	border-radius: 3px;
+	background: var(--control-bg, var(--bg-color));
+	overflow: hidden;
+	margin: var(--margin-sm, 8px) 0;
+}
+
+.ticktix-plan-usage .ticktix-bar-fill {
+	height: 100%;
+	border-radius: 3px;
+	transition: width 0.3s ease;
+}
+
+.ticktix-plan-usage .ticktix-bar-fill.blue {
+	background: var(--blue-500, #2490ef);
+}
+.ticktix-plan-usage .ticktix-bar-fill.orange {
+	background: var(--orange-500, #f5a623);
+}
+.ticktix-plan-usage .ticktix-bar-fill.red {
+	background: var(--red-500, #e24c4c);
+}
+
+.ticktix-plan-usage .ticktix-allowance {
+	font-size: var(--text-sm, 12px);
+}
+
+/* The written definition of each meter: there when a client wants to check a
+   figure, out of the way when they do not (BR-3). */
+.ticktix-plan-usage .ticktix-definition {
+	margin-top: var(--margin-sm, 8px);
+	font-size: var(--text-sm, 12px);
+}
+
+.ticktix-plan-usage .ticktix-definition summary {
+	cursor: pointer;
+	color: var(--text-muted);
+}
+
+.ticktix-plan-usage .ticktix-definition p {
+	margin-top: var(--margin-xs, 4px);
+	color: var(--text-muted);
+}
+
+.ticktix-plan-usage .ticktix-features {
+	display: grid;
+	grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+	gap: var(--margin-md, 15px);
+}
+
+.ticktix-plan-usage .ticktix-feature-group ul {
+	padding-left: var(--padding-md, 15px);
+	margin-bottom: 0;
+}
+
+@media (max-width: 767px) {
+	.ticktix-plan-usage .ticktix-meters,
+	.ticktix-plan-usage .ticktix-features {
+		grid-template-columns: 1fr;
+	}
+}
+
+/* D19: something the plan does not reach, shown to administrators with a padlock. Muted
+   rather than struck through or greyed to the point of illegibility: it is something they
+   can have, not something broken.
+
+   The padlock is a real element that plan_locks.js appends, not a `::after` glyph. It has to
+   be, in the sidebar at least: `.item-anchor` is a flex box carrying Frappe's `truncate()`
+   mixin, so `overflow: hidden` clips anything placed at the end of a full-width row, which
+   is why the first version of this drew nothing you could see. The element goes on the row
+   outside that anchor, and `flex-shrink: 0` keeps it from being squeezed away. */
+.ticktix-locked {
+	opacity: 0.6;
+}
+
+.ticktix-lock {
+	flex: 0 0 auto;
+	align-self: center;
+	margin-left: 4px;
+	padding-right: 6px;
+	font-size: 0.85em;
+	line-height: 1;
+	opacity: 0.8;
+}
+
+/* On a sidebar row the padlock sits after the link, which has taken the width it needs, so
+   it reads as part of the row rather than floating at the far edge. */
+.standard-sidebar-item.ticktix-locked {
+	align-items: center;
+}
+
+/* A workspace page's own tiles — a shortcut, a chart, a number card, a quick list — carry
+   the mark on the title rather than the whole tile, so a wide card does not end with a lone
+   padlock at the far right. Same for a link inside a card.
+
+   Here the padlock IS a `::after`, the opposite of the sidebar, and for a reason:
+   `set_title()` assigns `innerHTML` on `.widget-title` and a chart re-titles itself on
+   resize, so an appended element would be wiped. A pseudo-element is not part of the content
+   being replaced, so it survives. */
+.widget-title.ticktix-locked::after,
+.link-content.ticktix-locked::after {
+	content: "\00a0\01F512";
+	font-size: 0.85em;
+	opacity: 0.8;
+}

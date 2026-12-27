@@ -1,0 +1,110 @@
+{
+ "actions": [],
+ "allow_import": 0,
+ "allow_rename": 0,
+ "autoname": "hash",
+ "creation": "2026-12-01 00:00:00.000000",
+ "description": "The moment a seat was switched on or off. Agents and CRM users are billed on their peak at the same moment in the month, which a once-a-day reading cannot recover (D5, D4).",
+ "doctype": "DocType",
+ "editable_grid": 0,
+ "engine": "InnoDB",
+ "field_order": [
+  "meter_key",
+  "occurred_at",
+  "column_break_1",
+  "action",
+  "subject",
+  "source",
+  "ref_doctype",
+  "ref_name",
+  "section_break_1",
+  "running_total",
+  "reported_at"
+ ],
+ "fields": [
+  {
+   "fieldname": "meter_key",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "label": "Meter",
+   "reqd": 1,
+   "search_index": 1
+  },
+  {
+   "fieldname": "occurred_at",
+   "fieldtype": "Datetime",
+   "in_list_view": 1,
+   "label": "Occurred At",
+   "reqd": 1,
+   "search_index": 1
+  },
+  {
+   "fieldname": "column_break_1",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "action",
+   "fieldtype": "Select",
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "label": "Action",
+   "options": "Activate\nDeactivate\nBaseline",
+   "reqd": 1
+  },
+  {
+   "description": "The user whose seat this is. Never sent to our ERP, which receives counts only.",
+   "fieldname": "subject",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "label": "User",
+   "search_index": 1
+  },
+  {
+   "fieldname": "section_break_1",
+   "fieldtype": "Section Break"
+  },
+  {
+   "description": "Seats open right after this event (informational; the peak is worked out by replaying the events, WP3 §6.5).",
+   "fieldname": "running_total",
+   "fieldtype": "Int",
+   "label": "Running Total"
+  },
+  {
+   "fieldname": "reported_at",
+   "fieldtype": "Datetime",
+   "label": "Reported At",
+   "search_index": 1
+  },
+  {
+   "fieldname": "source",
+   "fieldtype": "Select",
+   "label": "Source",
+   "options": "HD Agent\nUser\nRole\nReconcile\nMonth start\nBackfill",
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "ref_doctype",
+   "fieldtype": "Data",
+   "label": "Reference DocType"
+  },
+  {
+   "fieldname": "ref_name",
+   "fieldtype": "Data",
+   "label": "Reference Name"
+  }
+ ],
+ "in_create": 1,
+ "index_web_pages_for_search": 0,
+ "links": [],
+ "modified": "2026-12-13 00:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "Frappe Ticktix",
+ "name": "Ticktix Seat Event",
+ "owner": "Administrator",
+ "permissions": [],
+ "quick_entry": 0,
+ "sort_field": "occurred_at",
+ "sort_order": "DESC",
+ "track_changes": 0
+}

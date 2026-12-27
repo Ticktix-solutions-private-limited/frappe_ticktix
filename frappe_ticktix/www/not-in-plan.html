@@ -1,0 +1,11 @@
+{% extends "templates/web.html" %}
+
+{% block title %}{{ title }}{% endblock %}
+
+{% block page_content %}
+<div class="container" style="max-width: 640px; margin: 64px auto;">
+	<h2>{{ title }}</h2>
+	<p class="text-muted" style="margin-top: 16px;">{{ message }}</p>
+	<p style="margin-top: 24px;"><a href="/app">{{ _("Back to the desk") }}</a></p>
+</div>
+{% endblock %}

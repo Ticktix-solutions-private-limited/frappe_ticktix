@@ -1,0 +1,121 @@
+{
+ "actions": [],
+ "allow_import": 0,
+ "allow_rename": 0,
+ "autoname": "hash",
+ "creation": "2026-12-01 00:00:00.000000",
+ "description": "One meter's reading on one day. The monthly billable figures are worked out from these, never from a single month-end look (BR-3.1).",
+ "doctype": "DocType",
+ "editable_grid": 0,
+ "engine": "InnoDB",
+ "field_order": [
+  "reading_date",
+  "meter_key",
+  "column_break_1",
+  "company",
+  "value",
+  "section_break_1",
+  "basis",
+  "reported_at",
+  "source",
+  "members"
+ ],
+ "fields": [
+  {
+   "fieldname": "reading_date",
+   "fieldtype": "Date",
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "label": "Reading Date",
+   "reqd": 1,
+   "search_index": 1
+  },
+  {
+   "fieldname": "meter_key",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "label": "Meter",
+   "reqd": 1,
+   "search_index": 1
+  },
+  {
+   "fieldname": "column_break_1",
+   "fieldtype": "Column Break"
+  },
+  {
+   "description": "Blank means the whole site. Counts are kept per company as well as in total, for multi-company quotes (BR-3.2).",
+   "fieldname": "company",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "label": "Company",
+   "options": "Company",
+   "search_index": 1
+  },
+  {
+   "fieldname": "value",
+   "fieldtype": "Float",
+   "in_list_view": 1,
+   "label": "Value",
+   "precision": "4"
+  },
+  {
+   "fieldname": "section_break_1",
+   "fieldtype": "Section Break"
+  },
+  {
+   "fieldname": "basis",
+   "fieldtype": "Data",
+   "label": "Monthly Basis",
+   "read_only": 1
+  },
+  {
+   "description": "When this reading was last sent to our ERP. Blank means it has not been reported yet.",
+   "fieldname": "reported_at",
+   "fieldtype": "Datetime",
+   "label": "Reported At",
+   "search_index": 1
+  },
+  {
+   "fieldname": "source",
+   "fieldtype": "Select",
+   "label": "Source",
+   "options": "Daily\nBackfill\nRecount",
+   "default": "Daily"
+  },
+  {
+   "fieldname": "members",
+   "fieldtype": "Long Text",
+   "label": "Members",
+   "hidden": 1,
+   "description": "hr.employees only: the Employee names counted that day (WP3 §5). Never sent to our ERP."
+  }
+ ],
+ "in_create": 1,
+ "index_web_pages_for_search": 0,
+ "links": [],
+ "modified": "2026-12-13 00:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "Frappe Ticktix",
+ "name": "Ticktix Usage Snapshot",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 0,
+   "delete": 0,
+   "email": 0,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "System Manager",
+   "share": 0,
+   "write": 0
+  }
+ ],
+ "quick_entry": 0,
+ "sort_field": "reading_date",
+ "sort_order": "DESC",
+ "track_changes": 0
+}

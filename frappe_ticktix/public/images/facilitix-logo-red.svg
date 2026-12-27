@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512" fill="none">
+  <title>Facilitix app logo</title>
+  <desc>Minimal geometric white F mark on a professional red rounded square with a soft red accent.</desc>
+  <rect x="16" y="16" width="480" height="480" rx="124" fill="#D92D3A"/>
+  <path d="M166 126C166 115.954 174.954 107 185 107H361C371.046 107 380 115.954 380 126V164C380 174.046 371.046 183 361 183H235V232H337C347.046 232 356 240.954 356 251V289C356 299.046 347.046 308 337 308H235V386C235 396.046 226.046 405 216 405H185C174.954 405 166 396.046 166 386V126Z" fill="#FFFFFF"/>
+  <circle cx="365" cy="365" r="47" fill="#FFB4B8" stroke="#D92D3A" stroke-width="16"/>
+</svg>

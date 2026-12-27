@@ -1,0 +1,106 @@
+{
+ "actions": [],
+ "allow_import": 0,
+ "allow_rename": 0,
+ "autoname": "hash",
+ "creation": "2026-12-14 00:00:00.000000",
+ "description": "An automation switched off while the account is read-only or paused (WP6 \u00a72.2, D28), so that resuming switches back on only what was switched off.",
+ "doctype": "DocType",
+ "editable_grid": 0,
+ "engine": "InnoDB",
+ "field_order": [
+  "ref_doctype",
+  "ref_name",
+  "fieldname",
+  "original_value",
+  "paused_value",
+  "column_break_1",
+  "paused_for_state",
+  "paused_at",
+  "resumed_at"
+ ],
+ "fields": [
+  {
+   "fieldname": "ref_doctype",
+   "fieldtype": "Link",
+   "label": "Record Type",
+   "options": "DocType",
+   "in_list_view": 1,
+   "reqd": 1
+  },
+  {
+   "fieldname": "ref_name",
+   "fieldtype": "Dynamic Link",
+   "label": "Record",
+   "options": "ref_doctype",
+   "in_list_view": 1,
+   "reqd": 1
+  },
+  {
+   "fieldname": "fieldname",
+   "fieldtype": "Data",
+   "label": "Field"
+  },
+  {
+   "fieldname": "original_value",
+   "fieldtype": "Int",
+   "label": "Value Before"
+  },
+  {
+   "fieldname": "paused_value",
+   "fieldtype": "Int",
+   "label": "Value While Paused"
+  },
+  {
+   "fieldname": "column_break_1",
+   "fieldtype": "Column Break",
+   "label": ""
+  },
+  {
+   "fieldname": "paused_for_state",
+   "fieldtype": "Select",
+   "label": "Paused For",
+   "options": "read_only\nsuspended",
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "paused_at",
+   "fieldtype": "Datetime",
+   "label": "Paused At"
+  },
+  {
+   "fieldname": "resumed_at",
+   "fieldtype": "Datetime",
+   "label": "Resumed At"
+  }
+ ],
+ "in_create": 1,
+ "index_web_pages_for_search": 0,
+ "links": [],
+ "modified": "2026-12-14 00:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "Frappe Ticktix",
+ "name": "Ticktix Paused Automation",
+ "naming_rule": "Random",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 0,
+   "delete": 0,
+   "email": 0,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "System Manager",
+   "share": 0,
+   "write": 0
+  }
+ ],
+ "quick_entry": 0,
+ "read_only": 1,
+ "sort_field": "paused_at",
+ "sort_order": "DESC",
+ "states": [],
+ "track_changes": 0
+}

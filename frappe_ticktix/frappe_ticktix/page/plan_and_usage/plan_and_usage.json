@@ -1,0 +1,21 @@
+{
+ "creation": "2026-12-01 00:00:00.000000",
+ "docstatus": 0,
+ "doctype": "Page",
+ "icon": "fa fa-list-alt",
+ "idx": 0,
+ "modified": "2026-12-01 00:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "Frappe Ticktix",
+ "name": "plan-and-usage",
+ "owner": "Administrator",
+ "page_name": "plan-and-usage",
+ "roles": [
+  {
+   "role": "System Manager"
+  }
+ ],
+ "standard": "Yes",
+ "system_page": 0,
+ "title": "Plan and Usage"
+}

@@ -1,0 +1,116 @@
+{
+ "actions": [],
+ "allow_import": 0,
+ "allow_rename": 0,
+ "autoname": "format:TPC-{YYYY}-{#####}",
+ "creation": "2026-12-14 00:00:00.000000",
+ "description": "What the site did when its plan changed: records frozen or given back, features switched off and their undo, trial ends (WP5 \u00a79.1). Kept 3 years.",
+ "doctype": "DocType",
+ "editable_grid": 0,
+ "engine": "InnoDB",
+ "field_order": [
+  "kind",
+  "product",
+  "key",
+  "company",
+  "n",
+  "column_break_1",
+  "at",
+  "until",
+  "restored",
+  "details"
+ ],
+ "fields": [
+  {
+   "fieldname": "kind",
+   "fieldtype": "Select",
+   "label": "Kind",
+   "options": "frozen\nunfrozen\nfeature_off\nrepair_window\ntrial_ended\ntrial_converted\ncrm_agent_migration",
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "reqd": 1
+  },
+  {
+   "fieldname": "product",
+   "fieldtype": "Data",
+   "label": "Product",
+   "in_list_view": 1,
+   "in_standard_filter": 1
+  },
+  {
+   "fieldname": "key",
+   "fieldtype": "Data",
+   "label": "Feature or limit key",
+   "in_standard_filter": 1
+  },
+  {
+   "fieldname": "company",
+   "fieldtype": "Link",
+   "label": "Company",
+   "options": "Company"
+  },
+  {
+   "fieldname": "n",
+   "fieldtype": "Int",
+   "label": "Records",
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "column_break_1",
+   "fieldtype": "Column Break",
+   "label": ""
+  },
+  {
+   "fieldname": "at",
+   "fieldtype": "Datetime",
+   "label": "At",
+   "in_list_view": 1,
+   "search_index": 1
+  },
+  {
+   "fieldname": "until",
+   "fieldtype": "Date",
+   "label": "Until"
+  },
+  {
+   "fieldname": "restored",
+   "fieldtype": "Check",
+   "label": "Restored",
+   "default": "0"
+  },
+  {
+   "fieldname": "details",
+   "fieldtype": "JSON",
+   "label": "Details"
+  }
+ ],
+ "in_create": 1,
+ "index_web_pages_for_search": 0,
+ "links": [],
+ "modified": "2026-12-14 00:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "Frappe Ticktix",
+ "name": "Ticktix Plan Change",
+ "naming_rule": "Expression",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 0,
+   "delete": 0,
+   "email": 0,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "System Manager",
+   "share": 0,
+   "write": 0
+  }
+ ],
+ "quick_entry": 0,
+ "read_only": 1,
+ "sort_field": "at",
+ "sort_order": "DESC",
+ "states": [],
+ "track_changes": 0
+}

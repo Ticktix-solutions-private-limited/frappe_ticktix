@@ -1,0 +1,17 @@
+{
+ "creation": "2026-12-13 00:00:00.000000",
+ "docstatus": 0,
+ "doctype": "Page",
+ "icon": "fa fa-lock",
+ "idx": 0,
+ "modified": "2026-12-13 00:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "Frappe Ticktix",
+ "name": "plan-locked",
+ "owner": "Administrator",
+ "page_name": "plan-locked",
+ "roles": [],
+ "standard": "Yes",
+ "system_page": 0,
+ "title": "Not in your plan"
+}

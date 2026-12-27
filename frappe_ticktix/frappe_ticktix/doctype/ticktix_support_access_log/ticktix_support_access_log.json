@@ -1,0 +1,127 @@
+{
+ "actions": [],
+ "allow_import": 0,
+ "allow_rename": 0,
+ "autoname": "format:TSAL-{YYYY}-{#####}",
+ "creation": "2026-12-13 00:00:00.000000",
+ "description": "Every time Ticktix support signed in to this site, and every record they created, changed or deleted (D20, BR-12). Written by the system; nobody can change it.",
+ "doctype": "DocType",
+ "editable_grid": 0,
+ "engine": "InnoDB",
+ "field_order": [
+  "staff_user",
+  "staff_name",
+  "via",
+  "level",
+  "column_break_1",
+  "action",
+  "ref_doctype",
+  "ref_name",
+  "at",
+  "ip",
+  "note"
+ ],
+ "fields": [
+  {
+   "fieldname": "staff_user",
+   "fieldtype": "Link",
+   "options": "User",
+   "label": "Staff User",
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "search_index": 1
+  },
+  {
+   "fieldname": "staff_name",
+   "fieldtype": "Data",
+   "label": "Staff Name",
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "via",
+   "fieldtype": "Data",
+   "label": "Via"
+  },
+  {
+   "fieldname": "level",
+   "fieldtype": "Select",
+   "label": "Level",
+   "options": "Support\nImplementation\nPlatform\nBreak-glass",
+   "in_standard_filter": 1
+  },
+  {
+   "fieldname": "column_break_1",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "action",
+   "fieldtype": "Select",
+   "label": "Action",
+   "options": "Sign in\nSign out\nCreate\nEdit\nDelete\nAccess requested\nAccess approved\nAccess refused",
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "reqd": 1
+  },
+  {
+   "fieldname": "ref_doctype",
+   "fieldtype": "Link",
+   "options": "DocType",
+   "label": "Document Type",
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "ref_name",
+   "fieldtype": "Dynamic Link",
+   "options": "ref_doctype",
+   "label": "Document"
+  },
+  {
+   "fieldname": "at",
+   "fieldtype": "Datetime",
+   "label": "At",
+   "in_list_view": 1,
+   "reqd": 1,
+   "search_index": 1
+  },
+  {
+   "fieldname": "ip",
+   "fieldtype": "Data",
+   "label": "IP Address"
+  },
+  {
+   "fieldname": "note",
+   "fieldtype": "Data",
+   "label": "Note"
+  }
+ ],
+ "in_create": 1,
+ "index_web_pages_for_search": 0,
+ "links": [],
+ "modified": "2026-12-13 00:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "Frappe Ticktix",
+ "name": "Ticktix Support Access Log",
+ "naming_rule": "Expression",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 0,
+   "delete": 0,
+   "email": 0,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "System Manager",
+   "share": 0,
+   "write": 0
+  }
+ ],
+ "quick_entry": 0,
+ "read_only": 1,
+ "sort_field": "at",
+ "sort_order": "DESC",
+ "states": [],
+ "track_changes": 0,
+ "title_field": "staff_name"
+}
